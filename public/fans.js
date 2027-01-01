@@ -57,9 +57,9 @@ trip(4,'Shop',`At the merch booth|Ask the price and check whether you can pay in
 ได้ค่ะ รับถุงไหมคะ|dâi khâ, ráp thǔng mǎi khá|Yes. Would you like a bag?`)
 trip(7,'Travel',`Finding your ride|Check your driver’s destination and agree on a drop-off point.|ลงตรงไหน means where to get out. Let nǎi rise.
 ไปอิมแพ็ค เมืองทองธานีใช่ไหมคะ|pai im-phɛ́k mʉang thɔɔng thaa-nii châi mǎi khá|We’re going to IMPACT Muang Thong Thani, right?
-ใช่ครับ ลงตรงไหนครับ|châi khráp, long trong nǎi khráp|Yes. Where should I drop you off?
+ใช่ค่ะ ลงตรงไหนคะ|châi khâ, long trong nǎi khá|Yes. Where should I drop you off?
 ขอลงหน้าอาคารนี้ค่ะ|khɔ̌ɔ long nâa aa-khaan níi khâ|In front of this building, please.
-ได้ครับ ถึงแล้วจะบอกครับ|dâi khráp, thʉ̌ng lɛ́ɛo jà bɔ̀ɔk khráp|Sure. I’ll tell you when we arrive.`)
+ได้ค่ะ ถึงแล้วจะบอกค่ะ|dâi khâ, thʉ̌ng lɛ́ɛo jà bɔ̀ɔk khâ|Sure. I’ll tell you when we arrive.`)
 trip(13,'Eat',`Dinner after the show|Ask for a table and understand a waiting time.|คิว is the English word queue pronounced with a level tone.
 มีโต๊ะสำหรับสองคนไหมคะ|mii tó sǎm-ràp sɔ̌ɔng khon mǎi khá|Do you have a table for two?
 ตอนนี้ต้องรอคิวค่ะ|tɔɔn-níi tɔ̂ng rɔɔ khiu khâ|There’s a queue at the moment.
@@ -77,9 +77,9 @@ trip(25,'Eat',`Ordering to go|Order takeaway and ask for your sauce separately.|
 ได้ค่ะ รอสักครู่นะคะ|dâi khâ, rɔɔ sàk khrûu ná khá|Of course. Just a moment, please.`)
 trip(30,'Travel',`Back to the airport|Confirm the airport and ask how long the trip takes.|Use นานแค่ไหน to ask how long something takes.
 ไปสนามบินสุวรรณภูมิค่ะ|pai sà-nǎam bin sù-wan-ná-phuum khâ|Suvarnabhumi Airport, please.
-ขึ้นทางด่วนไหมครับ|khʉ̂n thaang dùan mǎi khráp|Shall I take the expressway?
+ขึ้นทางด่วนไหมคะ|khʉ̂n thaang dùan mǎi khá|Shall I take the expressway?
 ขึ้นค่ะ ใช้เวลานานแค่ไหนคะ|khʉ̂n khâ, chái wee-laa naan khɛ̂ɛ nǎi khá|Yes. How long will it take?
-ประมาณสี่สิบนาทีครับ|prà-maan sìi sìp naa-thii khráp|About forty minutes.`)
+ประมาณสี่สิบนาทีค่ะ|prà-maan sìi sìp naa-thii khâ|About forty minutes.`)
 for(const i of [9,10,23])trips[i]='Eat'
 for(const i of [3,18,20,21])trips[i]='Travel'
 trips[22]='Shop'
@@ -92,3 +92,4 @@ function browse(f){filter=f;start(4);let fan=f==='PNB',list=Object.keys(fan?skit
 A.innerHTML=`<div class=narrow><h2>${fan?'Bint × Puinoon':'Thailand IRL'}</h2><p class=space>${fan?'Fictional scenes for practising playful Thai. Pick a scene and try either part.':'Need a phrase right now? Tap the speaker for your device’s synthetic Thai voice.'}</p><div class="choice space">${['PNB','Shop','Eat','Travel'].map(x=>`<button class="${x===f?'active':''}" onclick="browse('${x}')">${x}</button>`).join('')}</div>${fan?'':`<div class="panel space">${extras[f].map(v=>`<div class="flex spread phrase"><div><b>${v[2]}</b><div lang=th>${v[0]}</div><small>${v[1]}</small></div><button class=round aria-label="Play Thai" onclick="say('${v[0]}')">${I('volume-2')}</button></div>`).join('')}</div>`}<h3 class=space>Practise a conversation</h3><small>Browse scenes from the full year.</small>${list.map(i=>`<button class=row onclick="lesson(${5*i})"><span class="bubble v${fan?4:1}">${I(fan?'heart':'messages-square')}</span><div><b>${units[i][0]}</b><small>${units[i][1]}</small></div>${I('play')}</button>`).join('')}</div>`}
 let role=0
 function chooseRole(j){role=j;lesson(d)}
+

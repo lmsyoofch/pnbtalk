@@ -1,8 +1,8 @@
 const extended=`Travel|Which exit?|Meet your driver at the right door.|The driver is on a different floor. Give your floor and door number.
 อยู่ประตูไหนคะ|yùu prà-tuu nǎi khá|Which door are you at?
-ประตูสามครับ|prà-tuu sǎam khráp|Door three.
+ประตูสามค่ะ|prà-tuu sǎam khâ|Door three.
 ชั้นไหนคะ|chán nǎi khá|Which floor?
-ชั้นสองครับ|chán sɔ̌ɔng khráp|The second floor.
+ชั้นสองค่ะ|chán sɔ̌ɔng khâ|The second floor.
 
 Shop|Staying connected|Compare two tourist SIM packages.|You will stay nine days. Ask whether they have a longer plan.
 มีซิมเจ็ดวันไหมคะ|mii sim jèt wan mǎi khá|Do you have a seven-day SIM?
@@ -12,15 +12,15 @@ Shop|Staying connected|Compare two tourist SIM packages.|You will stay nine days
 
 Travel|The last train|Check whether you can still get back after a show.|You have missed it. Ask where you can find a taxi.
 รถไฟเที่ยวสุดท้ายกี่โมงคะ|rót-fai thîao sùt-tháai gìi moong khá|When’s the last train?
-ไปไหนครับ|pai nǎi khráp|Where are you going?
+ไปไหนคะ|pai nǎi khá|Where are you going?
 ไปอโศกค่ะ ยังทันไหมคะ|pai à-sòok khâ, yang than mǎi khá|To Asok. Can I still catch it?
-ทันครับ อีกสิบนาที|than khráp, ìik sìp naa-thii|Yes, it leaves in ten minutes.
+ทันค่ะ อีกสิบนาที|than khâ, ìik sìp naa-thii|Yes, it leaves in ten minutes.
 
 Travel|Wrong platform|Ask which way to go after a mistake.|You missed your stop by two stations. Explain what happened.
 ขึ้นผิดฝั่งค่ะ|khʉ̂n phìt fàng khâ|I got on the wrong side.
-ลงสถานีหน้าครับ|long sà-thǎa-nii nâa khráp|Get off at the next station.
+ลงสถานีหน้าค่ะ|long sà-thǎa-nii nâa khâ|Get off at the next station.
 แล้วข้ามไปอีกฝั่งใช่ไหมคะ|lɛ́ɛo khâam pai ìik fàng châi mǎi khá|Then I cross to the other side, right?
-ใช่ครับ ตามป้ายไปเลย|châi khráp, taam pâai pai ləəi|Yes, just follow the signs.
+ใช่ค่ะ ตามป้ายไปเลย|châi khâ, taam pâai pai ləəi|Yes, just follow the signs.
 
 Travel|Hotel mix-up|Clarify the bed type on your booking.|No twin rooms remain. Ask whether you can change rooms tomorrow.
 จองห้องสองเตียงไว้ค่ะ|jɔɔng hɔ̂ng sɔ̌ɔng tiang wái khâ|I booked a room with two beds.
@@ -144,9 +144,9 @@ Fan|Reading the room|Compare your interpretation of a GL scene with a friend.|Yo
 
 Travel|A lost bag|Describe what you left behind and where.|Give a second identifying detail and your contact preference.
 ลืมกระเป๋าไว้บนรถค่ะ|lʉʉm grà-pǎo wái bon rót khâ|I left my bag in the car.
-กระเป๋าสีอะไรครับ|grà-pǎo sǐi à-rai khráp|What colour is the bag?
+กระเป๋าสีอะไรคะ|grà-pǎo sǐi à-rai khá|What colour is the bag?
 สีดำ มีพวงกุญแจรูปลิงค่ะ|sǐi dam, mii phuang gun-jɛɛ rûup ling khâ|Black, with a monkey keyring.
-นั่งตรงไหนครับ|nâng trong nǎi khráp|Where were you sitting?
+นั่งตรงไหนคะ|nâng trong nǎi khá|Where were you sitting?
 
 Shop|Wrong size|Ask about an exchange and explain the problem.|Your size is unavailable. Ask whether another branch has it.
 ขอเปลี่ยนเสื้อได้ไหมคะ|khɔ̌ɔ plìan sʉ̂a dâi mǎi khá|Could I exchange this shirt?
@@ -231,3 +231,4 @@ units[i]=[title,goal,'In line '+(n%4+1)+', start '+word.split('-')[0]+' with a '
 if(['Shop','Travel','Eat'].includes(type))trips[i]=type
 if(['Bint','Puinoon'].includes(type))skits[i]=[type,type==='Bint'?'Puinoon':'Bint']
 })
+
