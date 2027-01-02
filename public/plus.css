@@ -1,0 +1,11 @@
+.setup{background:#fff1f6;border-color:#f5cada;margin:14px 0;justify-content:space-between}
+.setup div{flex:1}.setup small,.badges small{display:block}
+input,#prefs select{font:inherit;background:white;color:inherit;border:1px solid #d6b5c3;padding:12px;border-radius:12px;width:100%;margin:6px 0 14px}
+#prefs label{display:block;margin-top:15px;font-weight:800}
+.notice{padding:10px 12px;font-size:14px;background:#fff3dd;border-radius:12px;margin:14px 0}
+.notice button,.practice button.link{display:inline-flex}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.badges div{border-radius:13px;padding:12px;background:#f6f4f5}.badges .won{background:#ffe7a6;color:#59360e}
+#results .phrase{display:block;padding:14px 0}.qline{padding:12px 0}.qline .thai{overflow-wrap:anywhere}.round{height:44px;width:44px}
+dialog{width:min(92%,650px);padding:22px;border:none;color:inherit;border-radius:22px}dialog::backdrop{background:#31112899}dialog .thai{font-size:clamp(36px,8vw,64px)}
+#why .soft,.practice .soft{margin:8px 5px 4px 0}.choice{max-width:100%;flex-wrap:wrap}
+@media(max-width:550px){.choice button{padding:10px 8px;font-size:14px}.link{min-height:40px}.badges div{font-size:14px}.setup{gap:10px}.thai{overflow-wrap:anywhere}}

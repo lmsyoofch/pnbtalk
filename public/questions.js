@@ -73,7 +73,7 @@ const exchanges=`วันนี้เหนื่อยไหม|wan-níi nʉ̀
 มาจากไหนคะ|maa jàak nǎi khá|Where are you from?
 มาจากไหนเอ่ย|maa jàak nǎi ə̀əi|จาก means from. เอ่ย gives this question a playful tone. The answer could be your country or where you travelled from.
 มาเลเซียค่ะ|maa-lee-sia khâ|Malaysia.
-มาจากกัวลาลัมเปอร์ค่ะ|maa jàak gua-laa-lam-pəə khâ|I’m from Kuala Lumpur.
+มาจากต่างประเทศค่ะ|maa jàak tàang bpra-thêet khâ|I’m from overseas.
 บินมาจากมาเลเซียเพื่อเจอพวกคุณค่ะ|bin maa jàak maa-lee-sia phʉ̂a jəə phûak khun khâ|I flew from Malaysia to see you both.
 บินมากี่ชั่วโมงคะ|bin maa gìi chûa-moong khá|How many hours was the flight?
 ประมาณสองชั่วโมงค่ะ|prà-maan sɔ̌ɔng chûa-moong khâ|About two hours.
@@ -92,26 +92,69 @@ const exchanges=`วันนี้เหนื่อยไหม|wan-níi nʉ̀
 ถ้าว่างก็จะมาค่ะ|thâa wâang gɔ̂ jà maa khâ|I’ll come if I’m free.
 ถ้ามามาเลเซียจะไปทุกงานเลยค่ะ|thâa maa maa-lee-sia jà pai thúk ngaan ləəi khâ|If you come to Malaysia, I’ll go to every event!
 เจอกันที่ไหนดีคะ|jəə gan thîi nǎi dii khá|Where shall we meet?
-ที่กัวลาลัมเปอร์ดีไหมคะ|thîi gua-laa-lam-pəə dii mǎi khá|How about Kuala Lumpur?`.split('\n\n').map(block=>block.split('\n').map(row=>row.split('|')))
+ที่กรุงเทพฯ ดีไหมคะ|thîi grung-thêep dii mǎi khá|How about Bangkok?`.split('\n\n').map(block=>block.split('\n').map(row=>row.split('|')))
 let ex,origin,variant,turn,stage,order,missed,heard
 const rescue=['ขอโทษค่ะ พูดช้า ๆ อีกทีได้ไหมคะ','khɔ̌ɔ-thôot khâ, phûut cháa cháa ìik thii dâi mǎi khá','Sorry, could you say that again slowly?']
 function askCard(from,day=0){
 const done=Object.keys(S.heard||{}).length;if(from===0)day=range(12).find(i=>!S.heard?.[i])??d
 return `<div class="panel askcard"><div class="flex"><span class="bubble v4">${I('ear')}</span><div><h3>What if they ask you?</h3><small>Fanmeet listening · ${done}/12 practised</small></div></div><div class="flex wrap space"><button class="soft" onclick="openQ(${day%12},${from},${Math.floor(day/12)%2})">${I('headphones')} ${from===1?'Today’s question':'Start practice'}</button><button class=link onclick="listQ(${from})">All questions</button></div></div>`}
-function backQ(){if(origin===1)lesson(d);else if(origin===2){start(2);listen()}else go(origin)}
+function backQ(){if(origin===4)browse(filter);else if(origin===1)lesson(d);else if(origin===2){start(2);listen()}else go(origin)}
 function qShell(body){start(origin===1?0:origin);A.innerHTML=`<div class="narrow ask"><div class="flex spread"><h2>What if they ask you?</h2><button class=round aria-label="Close practice" onclick="backQ()">${I('x')}</button></div><p class=space>${ex===0&&body.includes('1 of 2')?'Real fanmeet question · Sample replies':'Fanmeet practice'} · Synthetic Thai voice</p>${body}</div>`}
-function listQ(from){origin=from;qShell(`<button class="primary space wide" onclick="randomQ()">${I('ear')} Surprise me</button>`+exchanges.map(([a,b],i)=>`<button class=row onclick="openQ(${i},origin,0)"><div><b>${a[2]}</b><small lang=th>${a[0]} · ${b[0]}</small></div>${I(S.heard?.[i]?'circle-check':'headphones')}</button>`).join(''))}
-function randomQ(){let pool=range(12).filter(i=>i!==ex);openQ(shuffle(pool)[0],origin,Math.random()<.5?0:1)}
-function openQ(i,from,v=0){ex=i;origin=from;variant=v;turn=0;missed=false;resetTurn()}
-function resetTurn(){stage=0;heard=false;let others=shuffle(range(12).filter(i=>i!==ex));order=shuffle([ex,...others.slice(0,2)]);renderQ()}
-function qLine(x){return `<div class=qline><div class="flex spread"><div class=thai lang=th>${x[0]}</div><button class=round aria-label="Play Thai" onclick="say('${x[0]}',1)">${I('volume-2')}</button></div><p>${x[1]}</p><b>${x[2]}</b></div>`}
-function playQ(rate){let reveal=$('promptQ');say(exchanges[ex][turn?5:variant][0],rate,()=>{if(reveal){reveal.open=true;msg('Thai voice unavailable here. Read the question below or try a device with a Thai voice.')}else msg('Thai voice unavailable here. Use the pronunciation guide below.')});heard=true;if($('options'))$('options').hidden=false}
-function guessQ(b,i){if(i!==ex){missed=true;b.disabled=true;$('hintQ').textContent='Try listening again at slow speed.';return}stage=1;renderQ()}
-function renderQ(){
-let lines=exchanges[ex],target=turn?5:0,spoken=turn?5:variant
-let controls=`<div class="flex wrap space"><button class=primary onclick="playQ(1)">${I('volume-2')} ${stage?'Replay':'Listen'}</button><button class=soft onclick="playQ(.68)">${I('turtle')} Slow</button>${turn?'':`<button class=link onclick="variant=1-variant;renderQ();playQ(1)">${variant?(ex===0?'Hear original':'Hear polite'):(ex===0?'Hear shorter version':'Hear casual')}</button>`}</div>`
-let reveal=`<details id=promptQ><summary>Show Thai text</summary><div class=thai lang=th>${lines[spoken][0]}</div><p>${lines[spoken][1]}</p></details>`
-let content=stage===0?`<h3>What did you hear?</h3>${controls}${reveal}<div id=options ${heard?'':'hidden'}>${order.map(i=>`<button class=answer onclick="guessQ(this,${i})">${exchanges[i][target][2]}</button>`).join('')}<p id=hintQ class=bad role=status></p></div><button class=link onclick="missed=true;stage=1;renderQ()">Show meaning and help me reply</button>`:`<h3>${lines[target][2]}</h3><div class=thai lang=th>${lines[spoken][0]}</div><p>${lines[spoken][1]}</p>${controls}${turn?'':`<p class=space>${lines[1][2]}</p>`}${ex===0&&!turn?`<details><summary>Compare the shorter polite form</summary>${qLine(['เหนื่อยไหมคะ','nʉ̀ai mǎi khá','Are you tired?'])}</details>`:''}<div class=practice><b>Your turn</b><p>Answer aloud in Thai before checking the examples.</p>${stage===1?`<button class=soft onclick="stage=2;renderQ()">${turn?'Check a sample reply':'See three ways to reply'}</button>`:lines.slice(turn?6:2,turn?7:5).map(qLine).join('')}</div>${stage===2?`<button class="primary wide space" onclick="${turn?'completeQ()':'turn=1;resetTurn();playQ(1)'}">${turn?'Finish conversation':'Hear the follow-up'}</button>`:''}`
-qShell(`<section class="panel space"><small class=tag>${turn?'2 of 2 · Follow-up':'1 of 2 · '+(variant?'Casual':ex===0?'Original question':'Polite')}</small><div class=space>${content}</div><details><summary>Didn’t catch it? Ask them to repeat</summary>${qLine(rescue)}<button class=soft onclick="playQ(.68)">Hear the question slowly</button></details></section><button class="link space" onclick="listQ(origin)">All questions</button>`)
+let timed=false,audioPassed=false,independentTurns=0,picked=-1,roleVoice=0
+const shorter=['Are you tired?','Been waiting long?','Eaten yet?','Did you come alone?','When did you arrive?','Which day are you going back?','Do you remember?','Can you follow spoken Thai?','Miss me?','Where are you from?','Was it fun?','Will you come again?']
+const outcome=i=>S.independent[i]?'Recognised by ear':S.attempts[i]||'Try it'
+function listQ(from){
+ origin=from;ex=-1
+ qShell(`<h3 class=space>Fanmeet simulator</h3><p>Be yourself. Listen, answer aloud and choose a reply. You can take your time.</p>
+ <button class="primary wide space" onclick="randomQ()">Surprise me</button>
+ ${exchanges.map(([a,b],i)=>`<button class=row onclick="openQ(${i},origin)"><div><small>${outcome(i)}</small><b>${a[2]}</b><small lang=th>${a[0]} · ${b[0]}</small></div></button>`).join('')}`)
 }
-function completeQ(){S.heard||={};S.heard[ex]=true;save();qShell(`<div class="panel space"><h3>${Object.keys(S.heard).length} of 12 conversations practised</h3><p>${missed?'Try the other version and listen for the key words.':'Now try the same exchange with a different question ending.'}</p><button class="primary space wide" onclick="openQ(ex,origin,1-variant)">Practise again · ${variant?(ex===0?'original':'polite'):'casual'}</button><button class="soft wide space" onclick="randomQ()">Surprise me</button><button class="link space wide" onclick="backQ()">${origin===1?'Return to day '+(d+1):'Back'}</button></div>`)}
+function randomQ(){let pool=range(12).filter(i=>i!==ex);openQ(shuffle(pool.filter(i=>!S.independent[i]))[0]??shuffle(pool)[0],origin,Math.random()<.5?0:1)}
+function openQ(i,from,v=0){ex=i;origin=from;variant=v;turn=0;missed=false;independentTurns=0;picked=-1;resetTurn()}
+function resetTurn(){stage=0;heard=false;audioPassed=false;order=shuffle([ex,...shuffle(range(12).filter(i=>i!==ex)).slice(0,2)]);renderQ()}
+function qLine(x){return `<div class=qline><div class="flex spread"><div class=thai lang=th>${x[0]}</div><button type=button class=round aria-label="Play Thai · ${x[2].replaceAll('"','')}" onclick="say('${x[0]}',1)">${I('volume-2')}</button></div><p>${x[1]}</p>${x[2]}</div>`}
+function targetLine(i){
+ if(turn&&i===0&&picked===3)return ['ดีใจไหมคะ','dii-jai mǎi khá','Are you happy?']
+ return exchanges[i][turn?5:variant]
+}
+function meaning(i){return turn?targetLine(i)[2]:variant?shorter[i]:exchanges[i][0][2]}
+function playQ(rate){
+ let reveal=$('promptQ')
+ function show(ok){
+  if(stage)return
+  heard=true;audioPassed=ok
+  if(!ok){missed=true;reveal.open=true;msg('Reading practice · Thai audio unavailable.')}
+  $('options').hidden=false
+ }
+ say(targetLine(ex)[0],rate,()=>show(false),()=>show(true))
+}
+function guessQ(b,i){
+ if(i!==ex){missed=true;b.disabled=true;$('hintQ').textContent='Try again. Listen for a key word or reveal the Thai.';return}
+ if(audioPassed&&!missed)independentTurns++
+ stage=1;renderQ()
+}
+function renderQ(){
+ let v=targetLine(ex),lines=exchanges[ex],can=preferredVoice()&&!S.reading
+ let controls=`<div class="flex wrap space"><button class=primary onclick="playQ(1)">${can?(stage?'Replay':'Listen'):'Read question'}</button>${can?'<button class=soft onclick="playQ(.68)">Slow</button>':''}${turn?'':`<button class=link onclick="variant=1-variant;resetTurn();playQ(1)">${variant?'Original version':'Casual version'}</button>`}</div>`
+ let answers=turn?(ex===0?(picked===3?[['ดีใจมากค่ะ','dii-jai mâak khâ','Very happy!']]:[['พอค่ะ','phɔɔ khâ','Yes, enough.'],['ไม่พอค่ะ','mâi phɔɔ khâ','Not enough.'],lines[6]]):[lines[6]]):lines.slice(2,5)
+ let body=stage===0?`<h3>${can?'What did you hear?':'What does it mean?'}</h3>${controls}
+ <details id=promptQ><summary onclick="missed=true">Show Thai text</summary><div class=thai lang=th>${v[0]}</div>${v[1]}</details>
+ <div id=options hidden>${order.map(i=>`<button class=answer onclick="guessQ(this,${i})">${meaning(i)}</button>`).join('')}<p id=hintQ role=status></p></div>
+ <button class="link space" onclick="missed=true;stage=1;renderQ()">Show meaning and help me reply</button>`:
+ `<h3>${meaning(ex)}</h3><div lang=th class=thai>${v[0]}</div>${v[1]}${can?controls:''}
+ <div class=practice><h3>Your turn</h3><p>Answer aloud. This is a self-check. Nothing is recorded.</p>${stage===1?`<button class=soft onclick="stage=2;renderQ()">Check sample ${turn?'reply':'replies'}</button><button class="link space" id=simTime onclick="startFive()">Try a 5 second timer</button>`:answers.map((x,i)=>qLine(x)+(turn?'':`<button class=soft onclick="picked=${i+2};turn=1;resetTurn();playQ(1)">Use this reply →</button>`)).join('')}</div>
+ ${turn?'':`<p class=space>${lines[1][2]}</p>`}${turn&&stage===2?'<button class="primary wide space" onclick="completeQ()">Finish conversation</button>':''}`
+ qShell(`<section class="panel space"><small class=tag>${turn?'2 of 2 · Follow-up':variant?'1 of 2 · Casual':'1 of 2 · Original'}</small>${audioNotice()}<div class=space>${body}</div><details><summary onclick="missed=true">Didn’t catch it? Ask for a repeat</summary>${qLine(rescue)}</details></section><button class="link space" onclick="listQ(origin)">All questions</button>`)
+}
+function startFive(){
+ clearInterval(simClock);let t=5,b=$('simTime');b.textContent='5 seconds'
+ simClock=setInterval(()=>{b.textContent=--t+' seconds';if(!t){clearInterval(simClock);b.textContent='Try again · 5 seconds'}},1000)
+}
+function completeQ(){
+ let ok=independentTurns===2&&!missed
+ S.heard||={};S.heard[ex]=true;S.days[date()]=1
+ if(ok){S.independent[ex]=true;S.sessions++}
+ S.attempts[ex]=ok?'Recognised by ear':!preferredVoice()||S.reading?'Reading practice':'With help'
+ save()
+ qShell(`<div class="panel space"><h3>${S.attempts[ex]} · Daily goal reached</h3><p>${Object.keys(S.heard).length}/12 practised · ${Object.keys(S.independent).length}/12 recognised by ear</p><p>Listening credit requires two correct first attempts after playback without revealing the Thai or using help.</p><button class="primary space wide" onclick="openQ(ex,origin,1-variant)">Try the other version</button><button class="soft space wide" onclick="randomQ()">Surprise me</button><button class="link space wide" onclick="backQ()">Back</button></div>`)
+}
